@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@100;300;400;600;700;900&family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syncopate', sans-serif;
+  --font-body: 'Exo 2', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --void: #030508;
+  --plasma: #00f5ff;
+  --nebula: #7b2fff;
+  --solar: #ff6b35;
+  --stellar: #ffe566;
+  --glow-plasma: 0 0 30px rgba(0, 245, 255, 0.4);
+  --glow-nebula: 0 0 30px rgba(123, 47, 255, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--void);
+  color: #e8f4f8;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: var(--plasma);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  box-shadow: 0 0 20px var(--plasma);
+}
+
+.cursor-trail {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.12s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--nebula); border-radius: 2px; }
+
+/* Section styles */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Antigravity floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Glitch text effect */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.glitch::before {
+  color: var(--plasma);
+  animation: glitch1 3s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+.glitch::after {
+  color: var(--solar);
+  animation: glitch2 3s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: translate(0); opacity: 0; }
+  92% { transform: translate(-3px, 1px); opacity: 0.8; }
+  94% { transform: translate(3px, -1px); opacity: 0.8; }
+  96% { transform: translate(0); opacity: 0; }
+}
+@keyframes glitch2 {
+  0%, 88%, 100% { transform: translate(0); opacity: 0; }
+  90% { transform: translate(3px, 2px); opacity: 0.8; }
+  92% { transform: translate(-3px, -2px); opacity: 0.8; }
+  94% { transform: translate(0); opacity: 0; }
+}
+
+/* Neon border */
+.neon-border {
+  box-shadow: 0 0 0 1px rgba(0,245,255,0.3), inset 0 0 0 1px rgba(0,245,255,0.1);
+}
+
+/* Scan line effect */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.05) 2px,
+    rgba(0,0,0,0.05) 4px
+  );
+  pointer-events: none;
+}
+
+/* Gradient text */
+.text-plasma-gradient {
+  background: linear-gradient(135deg, var(--plasma), var(--nebula));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-solar-gradient {
+  background: linear-gradient(135deg, var(--solar), var(--stellar));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--plasma), transparent);
+  opacity: 0.3;
+}
+
+/* Holographic card effect */
+.holo-card {
+  background: linear-gradient(135deg, rgba(0,245,255,0.05), rgba(123,47,255,0.05));
+  border: 1px solid rgba(0,245,255,0.15);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.holo-card:hover {
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: 0 0 40px rgba(0,245,255,0.1), inset 0 0 40px rgba(0,245,255,0.03);
+  transform: translateY(-4px);
+}
